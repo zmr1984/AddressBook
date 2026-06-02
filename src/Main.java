@@ -14,13 +14,15 @@ public class Main {
 
         do {
 
-            System.out.println("\n===== AGENDA TELEFÓNICA =====");
+            System.out.println("\n|||||| AGENDA TELEFÓNICA ||||||");
             System.out.println("1. Mostrar contactos");
             System.out.println("2. Agregar contacto");
             System.out.println("3. Eliminar contacto");
-            System.out.println("4. Guardar cambios");
-            System.out.println("5. Salir");
-            System.out.print("Seleccione una opción: ");
+            System.out.println("4. Buscar contacto");
+            System.out.println("5. Editar contacto");
+            System.out.println("6. Guardar cambios");
+            System.out.println("7. Salir");
+            System.out.print("Selecciona la opción deseada: ");
 
             opcion = scanner.nextInt();
             scanner.nextLine();
@@ -57,11 +59,35 @@ public class Main {
 
                 case 4:
 
-                    agenda.save();
+                    System.out.print("Número a buscar: ");
+
+                    String buscar = scanner.nextLine();
+
+                    agenda.buscar(buscar);
 
                     break;
 
                 case 5:
+
+                    System.out.print("Número del contacto: ");
+
+                    String numeroEditar = scanner.nextLine();
+
+                    System.out.print("Nuevo nombre: ");
+
+                    String nuevoNombre = scanner.nextLine();
+
+                    agenda.editar(numeroEditar, nuevoNombre);
+
+                    break;
+
+                case 6:
+
+                    agenda.save();
+
+                    break;
+
+                case 7:
 
                     agenda.save();
 
@@ -71,10 +97,10 @@ public class Main {
 
                 default:
 
-                    System.out.println("Opción inválida.");
+                    System.out.println("Opción no válida.");
             }
 
-        } while (opcion != 5);
+        } while (opcion != 7);
 
         scanner.close();
     }
